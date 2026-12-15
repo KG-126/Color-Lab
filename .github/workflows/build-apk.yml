@@ -1,0 +1,137 @@
+name: Build APK
+
+# 触发：提交后自动跑一次；也可以在 Actions 页面手动 Run workflow
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: 1/6 解出工程源码（源码已内嵌在本文件末尾的 B64EOF 段）
+        run: |
+          tr -d ' \t\n\r' <<'B64EOF' | base64 -d | tar -xzf - -C .
+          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
+          B64EOF
+          echo "--- 工程文件 ---"
+          ls -l
+          find app -type f | sort
+          echo "--- 校验内嵌源码完整性 ---"
+          md5sum app/src/main/java/com/webhek/colorsense/MainActivity.java
+
+      - name: 2/6 安装 JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: 3/6 安装 Gradle 8.9（AGP 8.7.3 要求 >= 8.9）
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: 4/6 安装 Android SDK 35 并接受许可
+        run: |
+          set -e
+          SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          SDKM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKM" ]; then
+            echo "cmdline-tools 缺失，先下载"
+            curl -sSLo /tmp/clt.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+            rm -rf /tmp/clt && mkdir -p /tmp/clt && unzip -q /tmp/clt.zip -d /tmp/clt
+            mkdir -p "$SDK/cmdline-tools" && mv /tmp/clt/cmdline-tools "$SDK/cmdline-tools/latest"
+          fi
+          yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+          "$SDKM" "platform-tools" "platforms;android-35" "build-tools;35.0.0" > /dev/null
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+
+      - name: 5/6 构建 Debug APK
+        run: gradle :app:assembleDebug --no-daemon --stacktrace
+
+      - name: 6/6 上传 APK 产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: colorsense-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
